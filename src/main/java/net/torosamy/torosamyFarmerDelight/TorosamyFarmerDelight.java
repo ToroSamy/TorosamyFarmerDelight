@@ -31,6 +31,7 @@ public class TorosamyFarmerDelight extends JavaPlugin {
         }
 
         TorosamyCropAPI.loadCrops();
+        TorosamyCropAPI.loadDropRate();
 
         int growCheckInterval = Math.max(20, ConfigUtil.mainConfig.growCheckInterval);
         new CropGrowTask().runTaskTimer(this, growCheckInterval, growCheckInterval);

@@ -17,6 +17,8 @@ public class MainConfig implements IConfigManage {
 
     public Boolean removeUnloadItem = true;
 
+    public Boolean grassDrop = true;
+
     public Boolean protectResidence = true;
 
     public Integer growCheckInterval = 100;

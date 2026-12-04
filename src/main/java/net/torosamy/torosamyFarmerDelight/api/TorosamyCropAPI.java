@@ -1,6 +1,7 @@
 package net.torosamy.torosamyFarmerDelight.api;
 
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
+import net.torosamy.torosamyCore.config.ConfigFile;
 import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyFarmerDelight.TorosamyFarmerDelight;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Crop;
@@ -14,6 +15,7 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.block.BlockFace;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Interaction;
 import org.bukkit.entity.ItemDisplay;
@@ -22,6 +24,7 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class TorosamyCropAPI {
     public static final NamespacedKey TOROSAMY_CROP_TYPE = new NamespacedKey(TorosamyFarmerDelight.getInstance(), "TorosamyCropType");
@@ -41,6 +44,8 @@ public class TorosamyCropAPI {
     public static final String TOROSAMY_FARMER_DELIGHT_HASH_CODE = "TOROSAMY_FARMER_DELIGHT_HASH_CODE";
 
     private static final Map<String, Crop> CROPS = new HashMap<>();
+
+    private static final Map<String, Double> DROP_RATE = new HashMap<>();
 
     public static Crop getCrop(String cropName) {
         return CROPS.get(cropName);
@@ -74,6 +79,51 @@ public class TorosamyCropAPI {
             }
         }
         return null;
+    }
+
+    public static void loadDropRate() {
+        DROP_RATE.clear();
+
+        ConfigFile file = new ConfigFile(TorosamyFarmerDelight.getInstance(), "rate.yml");
+
+        YamlConfiguration config = file.getConfig();
+
+        for (String cropName : config.getKeys(false)) {
+            double rate = config.getDouble(cropName, -1);
+
+            if (rate <= 0 || rate > 1) {
+                TorosamyFarmerDelight.getInstance().getLogger().warning("rate.yml 中 " + cropName + " 的掉率必须在 (0, 1] 之间，已忽略");
+                continue;
+            }
+
+            if (getCrop(cropName) == null) {
+                TorosamyFarmerDelight.getInstance().getLogger().warning("rate.yml 中的作物 " + cropName + " 不存在，已忽略");
+                continue;
+            }
+
+            DROP_RATE.put(cropName, rate);
+        }
+    }
+
+    public static void rollSeedDrop(Location location) {
+        if (DROP_RATE.isEmpty()) return;
+
+        List<String> hits = new ArrayList<>();
+
+        for (Map.Entry<String, Double> entry : DROP_RATE.entrySet()) {
+            if (ThreadLocalRandom.current().nextDouble() < entry.getValue()) {
+                hits.add(entry.getKey());
+            }
+        }
+
+        // 一次打草最多掉一种种子
+        if (hits.isEmpty()) return;
+
+        Crop crop = getCrop(hits.get(ThreadLocalRandom.current().nextInt(hits.size())));
+
+        if (crop == null) return;
+
+        dropSeed(location.clone().add(0.5, 0.5, 0.5), crop, 1);
     }
 
     public static void loadCrops() {

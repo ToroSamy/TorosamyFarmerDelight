@@ -17,6 +17,9 @@ default-max-seed-amount: 0
 
 remove-unload-item: true
 
+# 是否允许玩家打草获得种子（掉率见 rate.yml）
+grass-drop: true
+
 black-container:
   - ANVIL
   - BEACON

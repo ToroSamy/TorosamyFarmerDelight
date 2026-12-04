@@ -26,6 +26,7 @@ public class AdminCommand {
         ConfigUtil.reloadConfig();
 
         TorosamyCropAPI.loadCrops();
+        TorosamyCropAPI.loadDropRate();
         ProtectionUtil.init();
 
         sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.reloadMessage));
