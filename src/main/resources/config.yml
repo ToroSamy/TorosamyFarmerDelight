@@ -1,5 +1,12 @@
 default-grow-time: 600
 
+# 是否接入 Residence 领地保护（种植/收获/破坏农作物时校验 build 权限）
+protect-residence: true
+
+
+# 作物生长检测周期（tick），越小越实时但开销越高，最低 20
+grow-check-interval: 100
+
 default-min-fruit-amount: 0
   
 default-max-fruit-amount: 0

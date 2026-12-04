@@ -85,9 +85,20 @@ public class TorosamyCropAPI {
 
             List<Stage> stages = loadCropStages(configFile);
 
-            if (seedSection != null && fruitSection != null && !stages.isEmpty()) {
-                CROPS.put(name, new Crop(stages, new Seed(seedSection, name), new Fruit(fruitSection, name), name));
+            if (seedSection == null || fruitSection == null || stages.isEmpty()) {
+                TorosamyFarmerDelight.getInstance().getLogger().warning("作物 " + name + " 配置不完整，已跳过（需要 stages、seed、fruit）");
+                return;
             }
+
+            for (Stage stage : stages) {
+                int reGrowthStageIndex = stage.reGrowthStageIndex();
+                if (reGrowthStageIndex != -1 && (reGrowthStageIndex < 0 || reGrowthStageIndex >= stages.size())) {
+                    TorosamyFarmerDelight.getInstance().getLogger().warning("作物 " + name + " 的 reGrowthStageIndex=" + reGrowthStageIndex
+                            + " 超出阶段范围(0~" + (stages.size() - 1) + ")，收获功能将不可用");
+                }
+            }
+
+            CROPS.put(name, new Crop(stages, new Seed(seedSection, name), new Fruit(fruitSection, name), name));
         });
     }
 
@@ -132,6 +143,14 @@ public class TorosamyCropAPI {
         loc.getWorld().playSound(loc, Sound.BLOCK_CROP_BREAK, 1.0f, 1.0f);
     }
 
+    public static ItemDisplay spawnCropDisplay(Location location, ItemStack item, String cropName) {
+        return location.getWorld().spawn(location, ItemDisplay.class, entity -> {
+            entity.setItemStack(item);
+            entity.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
+            entity.getPersistentDataContainer().set(TOROSAMY_CROP_TYPE, PersistentDataType.STRING, cropName);
+        });
+    }
+
     public static void dropSeed(Location location, Crop crop, Integer amount) {
         if (amount == null || amount <= 0) return;
 
@@ -156,14 +175,23 @@ public class TorosamyCropAPI {
     public static  void changeCropDisplayModel(Crop crop, Integer stageIndex, Interaction interaction) {
         PersistentDataContainer pdc = interaction.getPersistentDataContainer();
 
+        ItemStack stageItem = crop.getStageByIndex(stageIndex).getItemStack();
+
         String uuid = pdc.get(TorosamyCropAPI.TOROSAMY_CROP_UUID, PersistentDataType.STRING);
 
-        if (uuid != null) {
-            Entity displayEntity = interaction.getWorld().getEntity(UUID.fromString(uuid));
+        Entity displayEntity = null;
 
-            if (displayEntity instanceof ItemDisplay) {
-                ((ItemDisplay) displayEntity).setItemStack(crop.getStageByIndex(stageIndex).getItemStack());
-            }
+        if (uuid != null) {
+            displayEntity = interaction.getWorld().getEntity(UUID.fromString(uuid));
+        }
+
+        if (displayEntity instanceof ItemDisplay) {
+            ((ItemDisplay) displayEntity).setItemStack(stageItem);
+        } else {
+            // 模型实体丢失时重建 避免农作物变成隐形实体
+            String cropName = pdc.get(TorosamyCropAPI.TOROSAMY_CROP_TYPE, PersistentDataType.STRING);
+            ItemDisplay display = spawnCropDisplay(interaction.getLocation(), stageItem, cropName == null ? "" : cropName);
+            pdc.set(TorosamyCropAPI.TOROSAMY_CROP_UUID, PersistentDataType.STRING, display.getUniqueId().toString());
         }
 
         pdc.set(TorosamyCropAPI.TOROSAMY_CROP_STAGE_INDEX, PersistentDataType.INTEGER, stageIndex);
@@ -188,10 +216,12 @@ public class TorosamyCropAPI {
         Crop crop = TorosamyCropAPI.getCrop(cropName);
         if (crop == null) return;
 
+        if (stageIndex < 0 || stageIndex > crop.getMaxStageIndex()) return;
+
         Stage stage = crop.getStageByIndex(stageIndex);
         if (stage == null)  return;
 
-        // 兜底：耕地已消失（干涸、被水冲毁等），农作物一并消失
+        // 耕地已消失 农作物一并消失
         if (interaction.getLocation().getBlock().getRelative(BlockFace.DOWN).getType() != Material.FARMLAND) {
             breakCrop(interaction, stage.getItemStack());
             return;
@@ -220,10 +250,9 @@ public class TorosamyCropAPI {
             newStage = maxStage;
         }
 
-        // 更新模型显示
         changeCropDisplayModel(crop, newStage, interaction);
 
-        // 如果还没完全成熟，计算下一个阶段的精准时间戳
+        // 如果还没完全成熟 计算下一个阶段的精准时间戳
         if (newStage < crop.getMaxStageIndex()) {
             long remainingMs = overdueMs % growDelayMs;
             pdc.set(TorosamyCropAPI.TOROSAMY_CROP_NEXT_GROW, PersistentDataType.LONG, now + growDelayMs - remainingMs);

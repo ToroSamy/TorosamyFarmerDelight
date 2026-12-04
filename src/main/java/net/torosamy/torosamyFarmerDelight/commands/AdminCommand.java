@@ -4,6 +4,7 @@ import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyFarmerDelight.api.TorosamyCropAPI;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Crop;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
+import net.torosamy.torosamyFarmerDelight.utils.ProtectionUtil;
 import org.bukkit.command.CommandSender;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
@@ -25,6 +26,7 @@ public class AdminCommand {
         ConfigUtil.reloadConfig();
 
         TorosamyCropAPI.loadCrops();
+        ProtectionUtil.init();
 
         sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.reloadMessage));
     }

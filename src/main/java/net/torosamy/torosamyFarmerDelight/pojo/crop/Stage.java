@@ -2,6 +2,7 @@ package net.torosamy.torosamyFarmerDelight.pojo.crop;
 
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.utils.NbtUtil;
+import net.torosamy.torosamyFarmerDelight.TorosamyFarmerDelight;
 import net.torosamy.torosamyFarmerDelight.api.TorosamyCropAPI;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -68,7 +69,7 @@ public class Stage {
     }
 
     public int getOnceSeedDropAmount() {
-        if (minSeedAmount == maxSeedAmount) {
+        if (minSeedAmount >= maxSeedAmount) {
             return minSeedAmount;
         }
 
@@ -76,7 +77,7 @@ public class Stage {
     }
 
     public int getOnceFruitDropAmount() {
-        if (minFruitAmount == maxFruitAmount) {
+        if (minFruitAmount >= maxFruitAmount) {
             return minFruitAmount;
         }
 

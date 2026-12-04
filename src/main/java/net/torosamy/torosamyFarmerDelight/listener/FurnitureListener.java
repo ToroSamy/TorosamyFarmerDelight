@@ -1,7 +1,5 @@
 package net.torosamy.torosamyFarmerDelight.listener;
 
-import net.torosamy.torosamyItem.api.TorosamyItemAPI;
-import net.torosamy.torosamyItem.pojo.CustomItem;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Material;

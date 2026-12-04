@@ -17,5 +17,9 @@ public class MainConfig implements IConfigManage {
 
     public Boolean removeUnloadItem = true;
 
+    public Boolean protectResidence = true;
+
+    public Integer growCheckInterval = 100;
+
     public List<String> blackContainer;
 }

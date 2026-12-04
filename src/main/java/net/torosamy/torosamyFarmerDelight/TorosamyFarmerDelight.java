@@ -7,6 +7,7 @@ import net.torosamy.torosamyFarmerDelight.scheduler.CropGrowTask;
 import net.torosamy.torosamyFarmerDelight.utils.CommandUtil;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
 import net.torosamy.torosamyFarmerDelight.utils.ListenerUtil;
+import net.torosamy.torosamyFarmerDelight.utils.ProtectionUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -20,6 +21,8 @@ public class TorosamyFarmerDelight extends JavaPlugin {
         ConfigUtil.initConfig();
         ConfigUtil.reloadConfig();
 
+        ProtectionUtil.init();
+
         CommandUtil.registerCommand();
         ListenerUtil.registerListener();
 
@@ -29,7 +32,8 @@ public class TorosamyFarmerDelight extends JavaPlugin {
 
         TorosamyCropAPI.loadCrops();
 
-        new CropGrowTask().runTaskTimer(this, 100L, 100L);
+        int growCheckInterval = Math.max(20, ConfigUtil.mainConfig.growCheckInterval);
+        new CropGrowTask().runTaskTimer(this, growCheckInterval, growCheckInterval);
 
         Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&a插件 &eTorosamyFarmerDelight &a成功开启喵~"));
     }
