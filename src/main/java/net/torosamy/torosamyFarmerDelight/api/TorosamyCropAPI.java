@@ -83,26 +83,17 @@ public class TorosamyCropAPI {
             ConfigurationSection seedSection = configFile.getConfigurationSection("seed");
             ConfigurationSection fruitSection = configFile.getConfigurationSection("fruit");
 
-            List<Stage> stages = loadCropStages(configFile);
+            List<Stage> stages = loadCropStages(configFile, name);
 
             if (seedSection == null || fruitSection == null || stages.isEmpty()) {
-                TorosamyFarmerDelight.getInstance().getLogger().warning("作物 " + name + " 配置不完整，已跳过（需要 stages、seed、fruit）");
                 return;
-            }
-
-            for (Stage stage : stages) {
-                int reGrowthStageIndex = stage.reGrowthStageIndex();
-                if (reGrowthStageIndex != -1 && (reGrowthStageIndex < 0 || reGrowthStageIndex >= stages.size())) {
-                    TorosamyFarmerDelight.getInstance().getLogger().warning("作物 " + name + " 的 reGrowthStageIndex=" + reGrowthStageIndex
-                            + " 超出阶段范围(0~" + (stages.size() - 1) + ")，收获功能将不可用");
-                }
             }
 
             CROPS.put(name, new Crop(stages, new Seed(seedSection, name), new Fruit(fruitSection, name), name));
         });
     }
 
-    private static List<Stage> loadCropStages(ConfigurationSection configFile) {
+    private static List<Stage> loadCropStages(ConfigurationSection configFile, String cropName) {
         ConfigurationSection stagesSection = configFile.getConfigurationSection("stages");
 
         if (stagesSection == null) {
@@ -116,7 +107,7 @@ public class TorosamyCropAPI {
             if (section == null) {
                 continue;
             }
-            stages.add(new Stage(section, stages.size(), configFile.getName()));
+            stages.add(new Stage(section, stages.size(), cropName));
         }
 
         return stages;
@@ -204,6 +195,11 @@ public class TorosamyCropAPI {
     }
 
 
+    public static void clearNextGrowTime(Interaction interaction) {
+        interaction.getPersistentDataContainer().set(TorosamyCropAPI.TOROSAMY_CROP_NEXT_GROW, PersistentDataType.LONG, Long.MAX_VALUE);
+    }
+
+
     public static void tryNaturalGrowth(Interaction interaction) {
         PersistentDataContainer pdc = interaction.getPersistentDataContainer();
 
@@ -227,7 +223,10 @@ public class TorosamyCropAPI {
             return;
         }
 
-        if (crop.isEndStage(stage)) return;
+        if (crop.isEndStage(stage)) {
+            pdc.set(TorosamyCropAPI.TOROSAMY_CROP_NEXT_GROW, PersistentDataType.LONG, Long.MAX_VALUE);
+            return;
+        }
 
         Long nextGrowTime = pdc.get(TorosamyCropAPI.TOROSAMY_CROP_NEXT_GROW, PersistentDataType.LONG);
 
@@ -239,7 +238,7 @@ public class TorosamyCropAPI {
         if (now < nextGrowTime) return;
 
         // 计算跨越几个阶段
-        long growDelayMs = stage.getGrowTime() * 1000L;
+        long growDelayMs = Math.max(1L, stage.getGrowTime() * 1000L);
         long overdueMs = now - nextGrowTime;
         int stagesToGrow = 1 + (int) (overdueMs / growDelayMs);
 
@@ -256,6 +255,8 @@ public class TorosamyCropAPI {
         if (newStage < crop.getMaxStageIndex()) {
             long remainingMs = overdueMs % growDelayMs;
             pdc.set(TorosamyCropAPI.TOROSAMY_CROP_NEXT_GROW, PersistentDataType.LONG, now + growDelayMs - remainingMs);
+        } else {
+            pdc.set(TorosamyCropAPI.TOROSAMY_CROP_NEXT_GROW, PersistentDataType.LONG, Long.MAX_VALUE);
         }
 
 

@@ -15,6 +15,7 @@ import org.bukkit.entity.Interaction;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -44,7 +45,7 @@ import java.util.UUID;
 
 
 public class CropListener implements Listener {
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlantCrop(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getHand() != EquipmentSlot.HAND) {
             return;
@@ -80,6 +81,8 @@ public class CropListener implements Listener {
         Block cropBlock = clickedBlock.getRelative(BlockFace.UP);
 
         if (!cropBlock.getType().isAir()) return;
+
+        if (hasCropAt(cropBlock)) return;
 
         if (!ProtectionUtil.canBuild(event.getPlayer(), cropBlock.getLocation())) {
             event.setCancelled(true);
@@ -126,6 +129,11 @@ public class CropListener implements Listener {
                 continue;
             }
 
+            TorosamyCropAPI.tryNaturalGrowth(interaction);
+
+            // 生长过程中可能重建模型并写入新的 UUID，因此要在处理后重新读取
+            if (!interaction.isValid()) continue;
+
             String uuid = interaction.getPersistentDataContainer().get(TorosamyCropAPI.TOROSAMY_CROP_UUID, PersistentDataType.STRING);
             if (uuid != null) {
                 try {
@@ -133,8 +141,6 @@ public class CropListener implements Listener {
                 } catch (IllegalArgumentException ignored) {
                 }
             }
-
-            TorosamyCropAPI.tryNaturalGrowth(interaction);
         }
 
         // 清理没有对应农作物实体的模型，避免区块反复加载后堆积孤儿实体
@@ -147,7 +153,7 @@ public class CropListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onInteractCropEntity(PlayerInteractEntityEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) return;
 
@@ -194,8 +200,17 @@ public class CropListener implements Listener {
                 itemInHand.setAmount(itemInHand.getAmount() - 1);
             }
 
-            TorosamyCropAPI.changeCropDisplayModel(crop, stageIndex + 1, interaction);
-            TorosamyCropAPI.updateNextGrowTime(interaction, crop.getStageByIndex(stageIndex + 1));
+            int newStageIndex = stageIndex + 1;
+
+            TorosamyCropAPI.changeCropDisplayModel(crop, newStageIndex, interaction);
+
+            Stage newStage = crop.getStageByIndex(newStageIndex);
+
+            if (crop.isEndStage(newStage)) {
+                TorosamyCropAPI.clearNextGrowTime(interaction);
+            } else {
+                TorosamyCropAPI.updateNextGrowTime(interaction, newStage);
+            }
 
             Location loc = cropModelLocation.clone().add(0.0, 0.5, 0.0);
             cropModelLocation.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, loc, 15, 0.4, 0.4, 0.4);
@@ -213,6 +228,10 @@ public class CropListener implements Listener {
             return;
         }
 
+        if (reGrowthStageIndex > crop.getMaxStageIndex()) {
+            return;
+        }
+
         Stage reGrowthStage = crop.getStageByIndex(reGrowthStageIndex);
 
         TorosamyCropAPI.changeCropDisplayModel(crop, reGrowthStageIndex, interaction);
@@ -222,10 +241,12 @@ public class CropListener implements Listener {
         TorosamyCropAPI.dropFruit(cropModelLocation, crop, stage.getOnceFruitDropAmount());
 
         cropModelLocation.getWorld().playSound(cropModelLocation, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.5f, 1.2f);
+
+        event.setCancelled(true);
     }
 
     // 左键挖掘逻辑
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onHitCropEntity(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Interaction interaction)) return;
 
@@ -263,7 +284,7 @@ public class CropListener implements Listener {
     }
 
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
     public void onBreakFarmland(BlockBreakEvent event) {
         Block block = event.getBlock();
 
@@ -294,7 +315,7 @@ public class CropListener implements Listener {
 
 
     // 耕地干涸成泥土时，移除上面的农作物
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onFarmlandDry(BlockFadeEvent event) {
         Block block = event.getBlock();
 
@@ -305,19 +326,19 @@ public class CropListener implements Listener {
     }
 
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onEntityExplode(EntityExplodeEvent event) {
         removeCropsAboveExplodedFarmland(event.blockList());
     }
 
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onBlockExplode(BlockExplodeEvent event) {
         removeCropsAboveExplodedFarmland(event.blockList());
     }
 
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onFarmlandTrample(EntityChangeBlockEvent event) {
         if (event.getBlock().getType() != Material.FARMLAND) return;
         if (event.getTo() == Material.FARMLAND) return;
@@ -326,7 +347,7 @@ public class CropListener implements Listener {
     }
 
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onLiquidFlow(BlockFromToEvent event) {
         if (!event.getToBlock().getType().isAir()) return;
 
@@ -334,15 +355,16 @@ public class CropListener implements Listener {
     }
 
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPistonExtend(BlockPistonExtendEvent event) {
         handlePistonMove(event.getBlocks(), event.getDirection());
     }
 
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPistonRetract(BlockPistonRetractEvent event) {
-        handlePistonMove(event.getBlocks(), event.getDirection());
+        // 缩回时方块朝活塞方向移动，与 getDirection() 相反
+        handlePistonMove(event.getBlocks(), event.getDirection().getOppositeFace());
     }
 
 
@@ -355,13 +377,13 @@ public class CropListener implements Listener {
     }
 
 
-    private void handlePistonMove(List<Block> movedBlocks, BlockFace direction) {
+    private void handlePistonMove(List<Block> movedBlocks, BlockFace moveDirection) {
         for (Block block : movedBlocks) {
             if (block.getType() == Material.FARMLAND) {
                 removeCropsAt(block.getRelative(BlockFace.UP));
             }
 
-            Block destination = block.getRelative(direction);
+            Block destination = block.getRelative(moveDirection);
             if (destination.getType().isAir()) {
                 removeCropsAt(destination);
             }
@@ -369,17 +391,15 @@ public class CropListener implements Listener {
     }
 
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onBlockPlace(BlockPlaceEvent event) {
-        Location blockLoc = event.getBlock().getLocation().add(0.5, 0.5, 0.5);
-        Collection<Entity> nearbyCrops = event.getBlock().getWorld().getNearbyEntities(blockLoc, 0.4, 0.4, 0.4, entity -> entity instanceof Interaction);
-
-        for (Entity entity : nearbyCrops) {
-            if (entity.getPersistentDataContainer().has(TorosamyCropAPI.TOROSAMY_CROP_TYPE, PersistentDataType.STRING)) {
-                event.setCancelled(true);
-                return;
-            }
+        if (hasCropAt(event.getBlock())) {
+            event.setCancelled(true);
         }
+    }
+
+    private boolean hasCropAt(Block block) {
+        return !getCropsAt(block).isEmpty();
     }
 
     private Collection<Interaction> getCropsAt(Block block) {
@@ -387,7 +407,9 @@ public class CropListener implements Listener {
 
         List<Interaction> crops = new ArrayList<>();
 
-        for (Entity entity : block.getWorld().getNearbyEntities(center, 0.4, 0.4, 0.4, entity -> entity instanceof Interaction)) {
+        for (Entity entity : block.getWorld().getNearbyEntities(center, 0.4, 0.4, 0.4,
+                entity -> entity instanceof Interaction interaction
+                        && interaction.getPersistentDataContainer().has(TorosamyCropAPI.TOROSAMY_CROP_TYPE, PersistentDataType.STRING))) {
             crops.add((Interaction) entity);
         }
 
