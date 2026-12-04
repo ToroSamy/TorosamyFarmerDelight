@@ -1,0 +1,36 @@
+default-grow-time: 600
+
+default-min-fruit-amount: 0
+  
+default-max-fruit-amount: 0
+  
+default-min-seed-amount: 0
+  
+default-max-seed-amount: 0
+
+remove-unload-item: true
+
+black-container:
+  - ANVIL
+  - BEACON
+  - BLAST_FURNACE
+  - BREWING
+  - CARTOGRAPHY
+  - CHISELED_BOOKSHELF
+  - COMPOSTER
+  - CRAFTING
+  - CRAFTER
+  - DISPENSER
+  - DROPPER
+  - ENCHANTING
+  - FURNACE
+  - GRINDSTONE
+  - HOPPER
+  - JUKEBOX
+  - LECTERN
+  - LOOM
+  - MERCHANT
+  - SMITHING
+  - SMOKER
+  - STONECUTTER
+  - WORKBENCH

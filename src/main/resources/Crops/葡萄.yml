@@ -1,0 +1,45 @@
+stages:
+  stage_1:
+    material: WHEAT
+    custom-model-data: 41
+    growTime: 600
+    minSeedAmount: 1
+    maxSeedAmount: 1
+  stage_2:
+    material: WHEAT
+    growTime: 600
+    custom-model-data: 42
+  stage_3:
+    material: WHEAT
+    growTime: 600
+    custom-model-data: 43
+  stage_4:
+    material: WHEAT
+    growTime: 600
+    custom-model-data: 44
+  stage_5:
+    material: WHEAT
+    growTime: 600
+    custom-model-data: 45
+  stage_6:
+    material: WHEAT
+    custom-model-data: 46
+    reGrowthStageIndex: 2
+    minFruitAmount: 1
+    maxFruitAmount: 6
+seed:
+  display: "&e葡萄种子"
+  material: WHEAT
+  custom-model-data: 39
+  item-flag-list:
+    - "HIDE_ATTRIBUTES"
+    - "HIDE_UNBREAKABLE"
+    - "HIDE_ENCHANTS"
+fruit:
+  display: "&e葡萄"
+  material: WHEAT
+  custom-model-data: 40
+  item-flag-list:
+    - "HIDE_ATTRIBUTES"
+    - "HIDE_UNBREAKABLE"
+    - "HIDE_ENCHANTS"

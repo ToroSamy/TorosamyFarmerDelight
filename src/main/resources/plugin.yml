@@ -1,0 +1,11 @@
+name: TorosamyFarmerDelight
+main: net.torosamy.torosamyFarmerDelight.TorosamyFarmerDelight
+version: '${project.version}'
+author: '${plugin.yml.author}'
+website: '${plugin.yml.website}'
+api-version: '${plugin.yml.api}'
+softdepend:
+  - PlaceholderAPI
+  - Residence
+depend:
+  - TorosamyCore
