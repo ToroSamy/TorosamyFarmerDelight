@@ -17,8 +17,30 @@ default-max-seed-amount: 0
 
 remove-unload-item: true
 
-# 是否允许玩家打草获得种子（掉率见 rate.yml）
 grass-drop: true
+
+furniture-max-per-chunk: 32
+
+# 是否允许左键拆除家具
+furniture-left-click-remove: true
+
+# 是否允许右键交互家具（执行 interaction.rightClick）
+furniture-right-click-interact: true
+
+# 左键拆除的射线检测距离（格），建议略大于原版交互距离 3
+furniture-remove-range: 4.5
+
+# 左键拆除的射线容差，越大越容易命中，但更容易误拆
+furniture-remove-ray-size: 0.25
+
+catalog-default-item:
+  display: "&e装饰线"
+  material: GRAY_STAINED_GLASS_PANE
+  enchantment:
+    - DURABILITY:1
+  item-flag-list:
+    - "HIDE_ATTRIBUTES"
+    - "HIDE_ENCHANTS"
 
 black-container:
   - ANVIL

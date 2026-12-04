@@ -5,7 +5,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Interaction;
 import org.bukkit.entity.Player;
-import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -22,15 +21,17 @@ public class CropGrowTask extends BukkitRunnable {
         Set<UUID> processed = new HashSet<>();
 
         for (Player player : Bukkit.getOnlinePlayers()) {
-            for (Entity entity : player.getNearbyEntities(32.0, 32.0, 32.0)) {
-                if (!(entity instanceof Interaction interaction)) continue;
-                if (!processed.add(interaction.getUniqueId())) continue;
+            // 只取作物实体，避免把展示框等无关实体装进列表再逐个判断
+            for (Entity entity : player.getWorld().getNearbyEntities(player.getLocation(), 32.0, 32.0, 32.0,
+                    entity -> entity instanceof Interaction interaction
+                            && interaction.getPersistentDataContainer().has(TorosamyCropAPI.TOROSAMY_CROP_TYPE, PersistentDataType.STRING))) {
 
-                PersistentDataContainer pdc = interaction.getPersistentDataContainer();
-                if (!pdc.has(TorosamyCropAPI.TOROSAMY_CROP_TYPE, PersistentDataType.STRING)) continue;
+                if (!processed.add(entity.getUniqueId())) continue;
+
+                Interaction interaction = (Interaction) entity;
 
                 // 未到生长时间的作物直接跳过，避免每次全量计算
-                Long nextGrow = pdc.get(TorosamyCropAPI.TOROSAMY_CROP_NEXT_GROW, PersistentDataType.LONG);
+                Long nextGrow = interaction.getPersistentDataContainer().get(TorosamyCropAPI.TOROSAMY_CROP_NEXT_GROW, PersistentDataType.LONG);
                 if (nextGrow == null || nextGrow > now) continue;
 
                 TorosamyCropAPI.tryNaturalGrowth(interaction);

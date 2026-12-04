@@ -19,6 +19,16 @@ public class MainConfig implements IConfigManage {
 
     public Boolean grassDrop = true;
 
+    public Integer furnitureMaxPerChunk = 32;
+
+    public Boolean furnitureLeftClickRemove = true;
+
+    public Boolean furnitureRightClickInteract = true;
+
+    public Double furnitureRemoveRange = 4.5;
+
+    public Double furnitureRemoveRaySize = 0.25;
+
     public Boolean protectResidence = true;
 
     public Integer growCheckInterval = 100;

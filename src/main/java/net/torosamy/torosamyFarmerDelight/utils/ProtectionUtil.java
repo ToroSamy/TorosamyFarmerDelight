@@ -31,14 +31,27 @@ public final class ProtectionUtil {
 
     // 判断玩家能否在指定位置种植、收获或破坏农作物
     public static boolean canBuild(Player player, Location location) {
+        // 未接入 Residence 时必须先返回，避免触发 Residence 类的加载
         if (residenceManager == null) return true;
+
+        return hasFlag(player, location, Flags.build);
+    }
+
+    // 判断玩家能否破坏指定位置的方块或实体（如家具）
+    public static boolean canDestroy(Player player, Location location) {
+        if (residenceManager == null) return true;
+
+        return hasFlag(player, location, Flags.destroy);
+    }
+
+    private static boolean hasFlag(Player player, Location location, Flags flag) {
         if (player.isOp()) return true;
 
         try {
             ClaimedResidence residence = residenceManager.getByLoc(location);
             if (residence == null) return true;
 
-            return residence.getPermissions().playerHas(player, Flags.build, true);
+            return residence.getPermissions().playerHas(player, flag, true);
         } catch (Throwable throwable) {
             return true;
         }

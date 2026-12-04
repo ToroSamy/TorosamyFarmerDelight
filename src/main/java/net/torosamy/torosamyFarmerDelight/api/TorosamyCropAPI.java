@@ -41,7 +41,7 @@ public class TorosamyCropAPI {
 
     public static final String TOROSAMY_CROP_FRUIT_NBT = "TOROSAMY_CROP_FRUIT_NBT";
 
-    public static final String TOROSAMY_FARMER_DELIGHT_HASH_CODE = "TOROSAMY_FARMER_DELIGHT_HASH_CODE";
+    public static final String TOROSAMY_CROP_HASH_CODE = "TOROSAMY_CROP_HASH_CODE";
 
     private static final Map<String, Crop> CROPS = new HashMap<>();
 
@@ -52,7 +52,7 @@ public class TorosamyCropAPI {
     }
 
     public static int getHashCode(ItemStack item) {
-        return NbtUtil.getInteger(item, TOROSAMY_FARMER_DELIGHT_HASH_CODE);
+        return NbtUtil.getInteger(item, TOROSAMY_CROP_HASH_CODE);
     }
 
     public static String getCropName(ItemStack item) {
@@ -92,12 +92,12 @@ public class TorosamyCropAPI {
             double rate = config.getDouble(cropName, -1);
 
             if (rate <= 0 || rate > 1) {
-                TorosamyFarmerDelight.getInstance().getLogger().warning("rate.yml 中 " + cropName + " 的掉率必须在 (0, 1] 之间，已忽略");
+
                 continue;
             }
 
             if (getCrop(cropName) == null) {
-                TorosamyFarmerDelight.getInstance().getLogger().warning("rate.yml 中的作物 " + cropName + " 不存在，已忽略");
+
                 continue;
             }
 

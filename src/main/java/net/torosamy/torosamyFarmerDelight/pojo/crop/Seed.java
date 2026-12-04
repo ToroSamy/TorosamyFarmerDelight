@@ -16,7 +16,7 @@ public class Seed {
 
         this.hashCode = TorosamyCoreAPI.saveString(config).hashCode();
 
-        NbtUtil.setInteger(itemStack, TorosamyCropAPI.TOROSAMY_FARMER_DELIGHT_HASH_CODE, this.hashCode);
+        NbtUtil.setInteger(itemStack, TorosamyCropAPI.TOROSAMY_CROP_HASH_CODE, this.hashCode);
 
         NbtUtil.setString(itemStack, TorosamyCropAPI.TOROSAMY_CROP_SEED_NBT, cropName);
 
@@ -28,7 +28,7 @@ public class Seed {
 
     public boolean updateItem(ItemStack itemStack) {
         if (TorosamyCropAPI.getHashCode(itemStack) != this.hashCode) {
-            NbtUtil.setInteger(itemStack, TorosamyCropAPI.TOROSAMY_FARMER_DELIGHT_HASH_CODE, this.hashCode);
+            NbtUtil.setInteger(itemStack, TorosamyCropAPI.TOROSAMY_CROP_HASH_CODE, this.hashCode);
             return true;
         }
 

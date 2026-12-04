@@ -4,7 +4,11 @@ no-permission: "&b[服务器娘]&c你没有权限在这里操作农作物"
 
 remove-item: "&b[服务器娘]&c玩家 &e%player_name%&c 物品 &e%item%&c 被强制销毁"
 
-custom-not-found: "&b[服务器娘]&c未查找到对应的自定义物品"
+custom-not-found: "&b[服务器娘]&c未查找到对应的名字"
+
+furniture-catalog-title: "&9家具图鉴"
+
+furniture-limit: "&b[服务器娘]&c该区块家具数量已达到上限 %limit%"
 
 help:
   - '&6&lTorosamyFarmerDelight &7- 牌子锁插件'

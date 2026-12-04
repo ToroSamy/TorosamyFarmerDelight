@@ -2,7 +2,9 @@ package net.torosamy.torosamyFarmerDelight.commands;
 
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyFarmerDelight.api.TorosamyCropAPI;
+import net.torosamy.torosamyFarmerDelight.api.TorosamyFurnitureAPI;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Crop;
+import net.torosamy.torosamyFarmerDelight.pojo.furniture.Furniture;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
 import net.torosamy.torosamyFarmerDelight.utils.ProtectionUtil;
 import org.bukkit.command.CommandSender;
@@ -27,6 +29,8 @@ public class AdminCommand {
 
         TorosamyCropAPI.loadCrops();
         TorosamyCropAPI.loadDropRate();
+        TorosamyFurnitureAPI.loadFurniture();
+
         ProtectionUtil.init();
 
         sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.reloadMessage));
@@ -47,6 +51,24 @@ public class AdminCommand {
 
         player.getInventory().addItem(itemStack);
     }
+
+    @Command(value = "tfd give furniture <furniture> <player> [amount]")
+    @Permission("torosamyfarmerdelight.admin")
+    @CommandDescription("获取家具")
+    public void giveFurniture(CommandSender sender, @Argument(value = "furniture", suggestions = "furniture")String furnitureName, @Argument("player")Player player, @Argument("amount")@Default("1")int amount) {
+        Furniture furniture = TorosamyFurnitureAPI.getFurniture(furnitureName);
+        if (furniture == null) {
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.customNotFound));
+            return;
+        }
+
+        ItemStack itemStack = furniture.getItem().clone();
+        itemStack.setAmount(amount);
+
+        player.getInventory().addItem(itemStack);
+    }
+
+
 
     @Command(value = "tfd give fruit <cropName> <player> [amount]")
     @Permission("torosamyfarmerdelight.admin")
@@ -88,7 +110,12 @@ public class AdminCommand {
     }
 
     @Suggestions("cropName")
-    public List<String> type(CommandContext<CommandSender> context, CommandInput input) {
+    public List<String> cropName(CommandContext<CommandSender> context, CommandInput input) {
         return TorosamyCropAPI.cropNames();
+    }
+
+    @Suggestions("furniture")
+    public List<String> furniture(CommandContext<CommandSender> context, CommandInput input) {
+        return TorosamyFurnitureAPI.furnitureNames();
     }
 }

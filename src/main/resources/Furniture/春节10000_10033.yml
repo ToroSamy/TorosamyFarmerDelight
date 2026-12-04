@@ -1,0 +1,22 @@
+catalog-name: furniture_spring_festival
+size: 54
+
+items:
+  COAL_10000:
+    material: COAL
+    custom-model-data: 10000
+    display: "&6餐车"
+    catalog:
+      slot: 10
+      leftClick:
+        - "[message] &6你点击了餐车的图鉴"
+      rightClick:
+        - "[message] &6你右键了餐车的图鉴"
+    interaction:
+      rightClick:
+        - "[message] &6你右键交互了餐车"
+      denyCommands:
+        test1:
+          - "[message] &6这是一条测试信息1"
+        test2:
+          - "[message] &6这是一条测试信息2"

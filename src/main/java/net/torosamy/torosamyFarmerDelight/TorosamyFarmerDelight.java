@@ -3,6 +3,7 @@ package net.torosamy.torosamyFarmerDelight;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyFarmerDelight.api.TorosamyCropAPI;
 import net.torosamy.torosamyFarmerDelight.api.TorosamyFarmerDelightHolder;
+import net.torosamy.torosamyFarmerDelight.api.TorosamyFurnitureAPI;
 import net.torosamy.torosamyFarmerDelight.scheduler.CropGrowTask;
 import net.torosamy.torosamyFarmerDelight.utils.CommandUtil;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
@@ -32,6 +33,7 @@ public class TorosamyFarmerDelight extends JavaPlugin {
 
         TorosamyCropAPI.loadCrops();
         TorosamyCropAPI.loadDropRate();
+        TorosamyFurnitureAPI.loadFurniture();
 
         int growCheckInterval = Math.max(20, ConfigUtil.mainConfig.growCheckInterval);
         new CropGrowTask().runTaskTimer(this, growCheckInterval, growCheckInterval);
