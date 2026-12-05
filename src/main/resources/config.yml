@@ -19,6 +19,9 @@ remove-unload-item: true
 
 grass-drop: true
 
+# 当 Crops、Furniture 文件夹为空时，是否释放插件内置的默认配置
+save-default-configs: true
+
 furniture-max-per-chunk: 32
 
 # 是否允许左键拆除家具

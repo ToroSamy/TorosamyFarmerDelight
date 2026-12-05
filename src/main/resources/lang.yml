@@ -10,7 +10,21 @@ furniture-catalog-title: "&9家具图鉴"
 
 furniture-limit: "&b[服务器娘]&c该区块家具数量已达到上限 %limit%"
 
+load-crops-message: "&b[服务器娘]&a插件 &eTorosamyFarmerDelight &a成功加载 &e%amount% &a个作物喵~"
+
+load-crop-drop-message: "&b[服务器娘]&a插件 &eTorosamyFarmerDelight &a成功加载 &e%amount% &a个作物种子掉率喵~"
+
+load-furniture-message: "&b[服务器娘]&a插件 &eTorosamyFarmerDelight &a成功加载 &e%amount% &a个家具喵~"
+
+load-furniture-catalog-message: "&b[服务器娘]&a插件 &eTorosamyFarmerDelight &a成功加载 &e%amount% &a个家具图鉴喵~"
+
+
 help:
-  - '&6&lTorosamyFarmerDelight &7- 牌子锁插件'
-  - '&8 » &b/lock help &7- 查看指令帮助'
-  - '&8 » &b/lock reload &7- 重载插件'
+  - '&6&lTorosamyFarmerDelight &7- 农夫乐事插件'
+  - '&8 » &b/tfd help &7- 查看指令帮助'
+  - '&8 » &b/tfd catalog furniture <图鉴> <玩家> &7- 打开家具图鉴'
+  - '&8 » &b/tfd give seed <作物> <玩家> [数量] &7- 获取作物种子'
+  - '&8 » &b/tfd give fruit <作物> <玩家> [数量] &7- 获取作物果实'
+  - '&8 » &b/tfd give stage <作物> <玩家> <阶段> [数量] &7- 获取作物阶段模型'
+  - '&8 » &b/tfd give furniture <家具> <玩家> [数量] &7- 获取家具'
+  - '&8 » &b/tfd reload &7- 重载插件配置'

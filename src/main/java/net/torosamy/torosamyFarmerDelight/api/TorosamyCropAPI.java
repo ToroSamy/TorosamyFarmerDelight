@@ -2,17 +2,15 @@ package net.torosamy.torosamyFarmerDelight.api;
 
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.config.ConfigFile;
+import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyFarmerDelight.TorosamyFarmerDelight;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Crop;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Fruit;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Seed;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Stage;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
+import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
+import org.bukkit.*;
 import org.bukkit.block.BlockFace;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -23,6 +21,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
+import javax.print.attribute.standard.MediaSize;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -103,6 +102,10 @@ public class TorosamyCropAPI {
 
             DROP_RATE.put(cropName, rate);
         }
+
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component(
+                ConfigUtil.langConfig.loadCropDropMessage.replace("%amount%", String.valueOf(DROP_RATE.size()))
+        ));
     }
 
     public static void rollSeedDrop(Location location) {
@@ -141,6 +144,10 @@ public class TorosamyCropAPI {
 
             CROPS.put(name, new Crop(stages, new Seed(seedSection, name), new Fruit(fruitSection, name), name));
         });
+
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component(
+                ConfigUtil.langConfig.loadCropsMessage.replace("%amount%", String.valueOf(CROPS.size()))
+        ));
     }
 
     private static List<Stage> loadCropStages(ConfigurationSection configFile, String cropName) {

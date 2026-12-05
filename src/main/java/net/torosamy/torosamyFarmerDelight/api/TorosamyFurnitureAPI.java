@@ -2,6 +2,7 @@ package net.torosamy.torosamyFarmerDelight.api;
 
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.config.ConfigFile;
+import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyFarmerDelight.TorosamyFarmerDelight;
 import net.torosamy.torosamyFarmerDelight.pojo.catalog.CatalogInventory;
@@ -54,7 +55,7 @@ public class TorosamyFurnitureAPI {
             }
 
             CatalogMenuHolder holder = new CatalogMenuHolder(catalogName);
-            Inventory inventory = Bukkit.createInventory(holder, size, ConfigUtil.langConfig.furnitureCatalogTitle);
+            Inventory inventory = Bukkit.createInventory(holder, size, MessageUtil.component(ConfigUtil.langConfig.furnitureCatalogTitle));
             holder.setInventory(inventory);
 
             for (int i = 0; i < size; i++) {
@@ -80,19 +81,16 @@ public class TorosamyFurnitureAPI {
                 NbtUtil.setInteger(item, TOROSAMY_FURNITURE_HASH_CODE, hashCode);
                 NbtUtil.setString(item, TOROSAMY_FURNITURE_NBT, itemKey);
 
-                Map<String, List<String>> denyCommands = new HashMap<>();
-                ConfigurationSection denySection = itemConfig.getConfigurationSection("interaction.denyCommands");
-                if (denySection != null) {
-                    denySection.getKeys(false).forEach(it-> denyCommands.put(it, denySection.getStringList(it)));
-                }
 
-                Furniture furniture = new Furniture(item, itemKey, hashCode,
-                        itemConfig.getStringList("interaction.rightClick"), denyCommands);
+                Furniture furniture = new Furniture(item, itemKey, hashCode, 
+                    itemConfig.getStringList("interaction.rightClick"), 
+                    readCommands(itemConfig, "interaction.denyCommands")
+                );
 
                 catalogInventory.addItem(furniture.getItem(), slot,
                         itemConfig.getStringList("catalog.leftClick"),
                         itemConfig.getStringList("catalog.rightClick"),
-                        denyCommands
+                        readCommands(itemConfig, "catalog.denyCommands")
                 );
 
                 FURNITURE.put(itemKey, furniture);
@@ -100,6 +98,14 @@ public class TorosamyFurnitureAPI {
 
             CATALOG.put(catalogName, catalogInventory);
         });
+
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component(
+                ConfigUtil.langConfig.loadFurnitureMessage.replace("%amount%", String.valueOf(FURNITURE.size()))
+        ));
+
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component(
+                ConfigUtil.langConfig.loadFurnitureCatalogMessage.replace("%amount%", String.valueOf(CATALOG.size()))
+        ));
     }
 
     public static CatalogInventory getCatalog(String catalogName) {
@@ -112,6 +118,19 @@ public class TorosamyFurnitureAPI {
 
     public static List<String> furnitureNames() {
         return FURNITURE.keySet().stream().toList();
+    }
+
+    private static Map<String, List<String>> readCommands(ConfigurationSection config, String path) {
+        Map<String, List<String>> commands = new HashMap<>();
+
+        ConfigurationSection section = config.getConfigurationSection(path);
+        if (section == null) {
+            return commands;
+        }
+
+        section.getKeys(false).forEach(key -> commands.put(key, section.getStringList(key)));
+
+        return commands;
     }
 
     public static List<String> catalogNames() {

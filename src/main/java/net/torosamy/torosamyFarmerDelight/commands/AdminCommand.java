@@ -27,6 +27,9 @@ public class AdminCommand {
     public void reloadConfig(CommandSender sender) {
         ConfigUtil.reloadConfig();
 
+        ConfigUtil.saveDefaultFolder("Crops");
+        ConfigUtil.saveDefaultFolder("Furniture");
+
         TorosamyCropAPI.loadCrops();
         TorosamyCropAPI.loadDropRate();
         TorosamyFurnitureAPI.loadFurniture();

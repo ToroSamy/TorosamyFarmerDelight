@@ -13,4 +13,9 @@ public class LangConfig implements IConfigManage {
     public String furnitureCatalogTitle;
 
     public String furnitureLimit;
+
+    public String loadCropsMessage;
+    public String loadCropDropMessage;
+    public String loadFurnitureMessage;
+    public String loadFurnitureCatalogMessage;
 }

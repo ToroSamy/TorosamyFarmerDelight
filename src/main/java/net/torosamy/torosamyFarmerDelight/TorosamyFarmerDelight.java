@@ -31,6 +31,9 @@ public class TorosamyFarmerDelight extends JavaPlugin {
             new TorosamyFarmerDelightHolder().register();
         }
 
+        ConfigUtil.saveDefaultFolder("Crops");
+        ConfigUtil.saveDefaultFolder("Furniture");
+
         TorosamyCropAPI.loadCrops();
         TorosamyCropAPI.loadDropRate();
         TorosamyFurnitureAPI.loadFurniture();

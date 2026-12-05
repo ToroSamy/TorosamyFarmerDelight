@@ -19,6 +19,8 @@ public class MainConfig implements IConfigManage {
 
     public Boolean grassDrop = true;
 
+    public Boolean saveDefaultConfigs = true;
+
     public Integer furnitureMaxPerChunk = 32;
 
     public Boolean furnitureLeftClickRemove = true;
