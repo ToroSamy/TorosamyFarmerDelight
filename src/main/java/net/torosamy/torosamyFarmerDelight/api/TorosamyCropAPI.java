@@ -5,6 +5,7 @@ import net.torosamy.torosamyCore.config.ConfigFile;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyFarmerDelight.TorosamyFarmerDelight;
+import net.torosamy.torosamyFarmerDelight.pojo.CustomItemType;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Crop;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Fruit;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Seed;
@@ -34,14 +35,6 @@ public class TorosamyCropAPI {
 
     public static final NamespacedKey TOROSAMY_CROP_NEXT_GROW = new NamespacedKey(TorosamyFarmerDelight.getInstance(), "TorosamyCropNextGrow");
 
-    public static final String TOROSAMY_CROP_STAGE_NBT = "TOROSAMY_CROP_STAGE_NBT";
-
-    public static final String TOROSAMY_CROP_SEED_NBT = "TOROSAMY_CROP_SEED_NBT";
-
-    public static final String TOROSAMY_CROP_FRUIT_NBT = "TOROSAMY_CROP_FRUIT_NBT";
-
-    public static final String TOROSAMY_CROP_HASH_CODE = "TOROSAMY_CROP_HASH_CODE";
-
     private static final Map<String, Crop> CROPS = new HashMap<>();
 
     private static final Map<String, Double> DROP_RATE = new HashMap<>();
@@ -50,34 +43,18 @@ public class TorosamyCropAPI {
         return CROPS.get(cropName);
     }
 
-    public static int getHashCode(ItemStack item) {
-        return NbtUtil.getInteger(item, TOROSAMY_CROP_HASH_CODE);
-    }
-
     public static String getCropName(ItemStack item) {
-        return getCropName(item, TOROSAMY_CROP_SEED_NBT, TOROSAMY_CROP_STAGE_NBT, TOROSAMY_CROP_FRUIT_NBT);
-    }
-
-    public static String getCropNameBySeedNBT(ItemStack item) {
-        return getCropName(item, TOROSAMY_CROP_SEED_NBT);
-    }
-
-    public static String getCropNameByStageNBT(ItemStack item) {
-        return getCropName(item, TOROSAMY_CROP_STAGE_NBT);
-    }
-
-    public static String getCropNameByFruitNBT(ItemStack item) {
-        return getCropName(item, TOROSAMY_CROP_FRUIT_NBT);
-    }
-
-    private static String getCropName(ItemStack item, String... keys) {
-        for (String key : keys) {
-            String value = NbtUtil.getString(item, key);
-            if (value != null) {
-                return value;
-            }
+        String fruitTag = CustomItemType.FRUIT.getTag(item);
+        if (fruitTag != null) {
+            return fruitTag;
         }
-        return null;
+
+        String seedTag = CustomItemType.SEED.getTag(item);
+        if (seedTag != null) {
+            return seedTag;
+        }
+
+        return CustomItemType.STAGE.getTag(item);
     }
 
     public static void loadDropRate() {
@@ -202,7 +179,7 @@ public class TorosamyCropAPI {
     public static void dropSeed(Location location, Crop crop, Integer amount) {
         if (amount == null || amount <= 0) return;
 
-        ItemStack item = crop.getSeed().getItem().clone();
+        ItemStack item = crop.getSeed().getItemStack().clone();
 
         item.setAmount(amount);
 
@@ -212,7 +189,7 @@ public class TorosamyCropAPI {
     public static void dropFruit(Location location, Crop crop, Integer amount) {
         if (amount == null || amount <= 0) return;
 
-        ItemStack item = crop.getFruit().getItem().clone();
+        ItemStack item = crop.getFruit().getItemStack().clone();
 
         item.setAmount(amount);
 

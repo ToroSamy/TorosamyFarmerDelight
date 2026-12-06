@@ -12,9 +12,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import java.util.EnumSet;
 import java.util.Set;
 
-/**
- * 打草掉种子。只监听玩家破坏方块，水流、活塞等自动化方式不会触发。
- */
+// 打草掉种子。只监听玩家破坏方块，水流、活塞等自动化方式不会触发
 public class GrassDropListener implements Listener {
     private static final Set<Material> GRASS = EnumSet.of(
             Material.SHORT_GRASS,

@@ -1,6 +1,7 @@
 package net.torosamy.torosamyFarmerDelight.listener;
 
 import net.torosamy.torosamyFarmerDelight.api.TorosamyCropAPI;
+import net.torosamy.torosamyFarmerDelight.pojo.CustomItemType;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Crop;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Stage;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
@@ -60,7 +61,7 @@ public class CropListener implements Listener {
             return;
         }
 
-        String cropName = TorosamyCropAPI.getCropNameBySeedNBT(itemInHand);
+        String cropName = CustomItemType.SEED.getTag(itemInHand);
         if (cropName == null) {
             return;
         }

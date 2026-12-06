@@ -1,8 +1,10 @@
 # 春节家具图鉴
 # 键名格式：<材质>_<custom_model_data>，与资源包 items/coal.json 的模型区间对应
-catalog-name: furniture_spring_festival
+catalog-name: furniture_spring_festival_page_1
 size: 54
+title: "&9家具图鉴"
 
+# 10-16
 items:
   COAL_10000:
     material: COAL
@@ -10,15 +12,15 @@ items:
     display: "&6餐车"
     catalog:
       slot: 10
-      leftClick:
+      leftScript:
         - '[message] &b[服务器娘]&a你左键了餐车图鉴'
-      rightClick:
+      rightScript:
         - '[message] &b[服务器娘]&a你右键了餐车图鉴'
     interaction:
-      rightClick:
+      rightScript:
         - '[message] &6你右键了餐车'
         - '[permission]#no_permission# custom.permission'
-      denyCommands:
+      denyScript:
         no_permission:
           - '[message] &b[服务器娘]&c这是一条当玩家没有权限时提示的消息'
 
@@ -64,191 +66,165 @@ items:
     catalog:
       slot: 16
 
+# 19 - 25
   COAL_10007:
     material: COAL
     custom-model-data: 10007
     display: "&6春灯"
     catalog:
-      slot: 17
+      slot: 19
 
   COAL_10008:
     material: COAL
     custom-model-data: 10008
     display: "&6春灯"
     catalog:
-      slot: 19
+      slot: 20
 
   COAL_10009:
     material: COAL
     custom-model-data: 10009
     display: "&6春灯"
     catalog:
-      slot: 20
+      slot: 21
 
   COAL_10010:
     material: COAL
     custom-model-data: 10010
     display: "&6春灯"
     catalog:
-      slot: 21
+      slot: 22
 
   COAL_10011:
     material: COAL
     custom-model-data: 10011
     display: "&6鼓"
     catalog:
-      slot: 22
+      slot: 23
 
   COAL_10012:
     material: COAL
     custom-model-data: 10012
     display: "&6春灯"
     catalog:
-      slot: 23
+      slot: 24
 
   COAL_10013:
     material: COAL
     custom-model-data: 10013
     display: "&6香"
     catalog:
-      slot: 24
+      slot: 25
 
+# 28 - 34
   COAL_10014:
     material: COAL
     custom-model-data: 10014
     display: "&6灯笼"
     catalog:
-      slot: 25
+      slot: 28
 
   COAL_10015:
     material: COAL
     custom-model-data: 10015
     display: "&6春灯"
     catalog:
-      slot: 26
+      slot: 29
 
   COAL_10016:
     material: COAL
     custom-model-data: 10016
     display: "&6空刀架"
     catalog:
-      slot: 28
+      slot: 30
 
   COAL_10017:
     material: COAL
     custom-model-data: 10017
     display: "&6双刀架"
     catalog:
-      slot: 29
+      slot: 31
 
   COAL_10018:
     material: COAL
     custom-model-data: 10018
     display: "&6下刀架"
     catalog:
-      slot: 30
+      slot: 32
 
   COAL_10019:
     material: COAL
     custom-model-data: 10019
     display: "&6上刀架"
     catalog:
-      slot: 31
+      slot: 33
 
   COAL_10020:
     material: COAL
     custom-model-data: 10020
     display: "&6桌子"
     catalog:
-      slot: 32
+      slot: 34
 
+
+# 37 - 43
   COAL_10021:
     material: COAL
     custom-model-data: 10021
     display: "&6坐垫"
     catalog:
-      slot: 33
+      slot: 37
 
   COAL_10022:
     material: COAL
     custom-model-data: 10022
     display: "&6小型鼓"
     catalog:
-      slot: 34
+      slot: 38
 
   COAL_10023:
     material: COAL
     custom-model-data: 10023
     display: "&6板凳"
     catalog:
-      slot: 35
+      slot: 39
 
   COAL_10024:
     material: COAL
     custom-model-data: 10024
     display: "&6盆栽"
     catalog:
-      slot: 37
+      slot: 40
 
   COAL_10025:
     material: COAL
     custom-model-data: 10025
     display: "&6屏风"
     catalog:
-      slot: 38
+      slot: 41
 
   COAL_10026:
     material: COAL
     custom-model-data: 10026
     display: "&6地毯"
     catalog:
-      slot: 39
+      slot: 42
 
   COAL_10027:
     material: COAL
     custom-model-data: 10027
     display: "&6空餐车"
     catalog:
-      slot: 40
-
-  COAL_10028:
-    material: COAL
-    custom-model-data: 10028
-    display: "&6鼓"
-    catalog:
-      slot: 41
-
-  COAL_10029:
-    material: COAL
-    custom-model-data: 10029
-    display: "&6鼓"
-    catalog:
-      slot: 42
-
-  COAL_10030:
-    material: COAL
-    custom-model-data: 10030
-    display: "&6钟"
-    catalog:
       slot: 43
 
-  COAL_10031:
-    material: COAL
-    custom-model-data: 10031
-    display: "&6灯笼"
-    catalog:
-      slot: 44
 
-  COAL_10032:
-    material: COAL
-    custom-model-data: 10032
-    display: "&6灯笼"
+  page:
+    ignore: true
+    material: NETHER_STAR
+    display: "&e下一页"
     catalog:
-      slot: 46
-
-  COAL_10033:
-    material: COAL
-    custom-model-data: 10033
-    display: "&6灯笼"
-    catalog:
-      slot: 47
+      slot: 53
+      leftScript:
+        - '[console] tfd catalog furniture_spring_festival_page_2 %player_name%'
+      rightScript:
+        - '[console] tfd catalog furniture_spring_festival_page_2 %player_name%'

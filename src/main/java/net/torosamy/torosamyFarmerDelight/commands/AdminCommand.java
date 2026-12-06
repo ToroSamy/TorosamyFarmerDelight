@@ -1,8 +1,10 @@
 package net.torosamy.torosamyFarmerDelight.commands;
 
+import net.torosamy.torosamyCore.menu.MenuHolder;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyFarmerDelight.api.TorosamyCropAPI;
 import net.torosamy.torosamyFarmerDelight.api.TorosamyFurnitureAPI;
+import net.torosamy.torosamyFarmerDelight.pojo.Catalog;
 import net.torosamy.torosamyFarmerDelight.pojo.crop.Crop;
 import net.torosamy.torosamyFarmerDelight.pojo.furniture.Furniture;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
@@ -49,7 +51,7 @@ public class AdminCommand {
             return;
         }
 
-        ItemStack itemStack = crop.getSeed().getItem().clone();
+        ItemStack itemStack = crop.getSeed().getItemStack().clone();
         itemStack.setAmount(amount);
 
         player.getInventory().addItem(itemStack);
@@ -65,7 +67,7 @@ public class AdminCommand {
             return;
         }
 
-        ItemStack itemStack = furniture.getItem().clone();
+        ItemStack itemStack = furniture.getItemStack().clone();
         itemStack.setAmount(amount);
 
         player.getInventory().addItem(itemStack);
@@ -83,7 +85,7 @@ public class AdminCommand {
             return;
         }
 
-        ItemStack itemStack = crop.getFruit().getItem().clone();
+        ItemStack itemStack = crop.getFruit().getItemStack().clone();
         itemStack.setAmount(amount);
 
         player.getInventory().addItem(itemStack);
@@ -110,6 +112,25 @@ public class AdminCommand {
         itemStack.setAmount(amount);
 
         player.getInventory().addItem(itemStack);
+    }
+
+
+    @Command(value = "tfd catalog <catalog> <player>")
+    @Permission("torosamyfarmerdelight.admin")
+    @CommandDescription("打开图鉴")
+    public void openCatalog(CommandSender sender, @Argument(value = "catalog", suggestions = "catalog")String catalogName, @Argument("player") Player player) {
+        Catalog catalog = TorosamyFurnitureAPI.getCatalog(catalogName);
+        if (catalog == null) {
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.customNotFound));
+            return;
+        }
+
+        player.openInventory(catalog.getInventory());
+    }
+
+    @Suggestions("catalog")
+    public List<String> catalog(CommandContext<CommandSender> context, CommandInput input) {
+        return MenuHolder.getMenuNames(Catalog.class);
     }
 
     @Suggestions("cropName")

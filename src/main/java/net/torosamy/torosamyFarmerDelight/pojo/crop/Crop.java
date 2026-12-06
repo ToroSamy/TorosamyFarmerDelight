@@ -1,6 +1,7 @@
 package net.torosamy.torosamyFarmerDelight.pojo.crop;
 
 import net.torosamy.torosamyFarmerDelight.api.TorosamyCropAPI;
+import net.torosamy.torosamyFarmerDelight.pojo.CustomItemType;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
@@ -54,22 +55,22 @@ public class Crop {
     }
 
     public boolean updateItem(ItemStack itemStack) {
-        String cropNameBySeedNBT = TorosamyCropAPI.getCropNameBySeedNBT(itemStack);
+        String cropNameBySeedNBT = CustomItemType.SEED.getTag(itemStack);
 
         if (cropNameBySeedNBT != null && cropNameBySeedNBT.equals(this.name)) {
             return this.seed.updateItem(itemStack);
         }
 
-        String cropNameByFruitNBT = TorosamyCropAPI.getCropNameByFruitNBT(itemStack);
+        String cropNameByFruitNBT = CustomItemType.FRUIT.getTag(itemStack);
 
         if (cropNameByFruitNBT != null && cropNameByFruitNBT.equals(this.name)) {
             return this.fruit.updateItem(itemStack);
         }
 
 
-        if (TorosamyCropAPI.getCropNameByStageNBT(itemStack) != null) {
+        if (CustomItemType.STAGE.getTag(itemStack) != null) {
             for (Stage stage : this.stagesChain) {
-                if (stage.equal(itemStack)) {
+                if (stage.updateItem(itemStack)) {
                     return false;
                 }
             }

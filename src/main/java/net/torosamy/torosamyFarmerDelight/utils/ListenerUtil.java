@@ -10,6 +10,5 @@ public class ListenerUtil {
         TorosamyFarmerDelight.getInstance().getServer().getPluginManager().registerEvents(new CropListener(), TorosamyFarmerDelight.getInstance());
         TorosamyFarmerDelight.getInstance().getServer().getPluginManager().registerEvents(new GrassDropListener(), TorosamyFarmerDelight.getInstance());
         TorosamyFarmerDelight.getInstance().getServer().getPluginManager().registerEvents(new FurnitureListener(), TorosamyFarmerDelight.getInstance());
-        TorosamyFarmerDelight.getInstance().getServer().getPluginManager().registerEvents(new CatalogClickListener(), TorosamyFarmerDelight.getInstance());
     }
 }

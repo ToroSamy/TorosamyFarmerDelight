@@ -1,0 +1,59 @@
+# 春节家具图鉴
+# 键名格式：<材质>_<custom_model_data>，与资源包 items/coal.json 的模型区间对应
+catalog-name: furniture_spring_festival_page_2
+size: 54
+title: "&9家具图鉴"
+
+# 10-16
+items:
+  COAL_10028:
+    material: COAL
+    custom-model-data: 10028
+    display: "&6鼓"
+    catalog:
+      slot: 10
+  COAL_10029:
+    material: COAL
+    custom-model-data: 10029
+    display: "&6鼓"
+    catalog:
+      slot: 11
+
+  COAL_10030:
+    material: COAL
+    custom-model-data: 10030
+    display: "&6钟"
+    catalog:
+      slot: 12
+
+  COAL_10031:
+    material: COAL
+    custom-model-data: 10031
+    display: "&6灯笼"
+    catalog:
+      slot: 13
+
+  COAL_10032:
+    material: COAL
+    custom-model-data: 10032
+    display: "&6灯笼"
+    catalog:
+      slot: 14
+
+  COAL_10033:
+    material: COAL
+    custom-model-data: 10033
+    display: "&6灯笼"
+    catalog:
+      slot: 15
+
+  page:
+    ignore: true
+    material: NETHER_STAR
+    display: "&e上一页"
+    catalog:
+      slot: 53
+      leftScript:
+        - '[console] tfd catalog furniture_spring_festival_page_1 %player_name%'
+      rightScript:
+        - '[console] tfd catalog furniture_spring_festival_page_1 %player_name%'

@@ -1,9 +1,8 @@
 package net.torosamy.torosamyFarmerDelight.listener;
 
-import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.utils.MessageUtil;
-import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyFarmerDelight.api.TorosamyFurnitureAPI;
+import net.torosamy.torosamyFarmerDelight.pojo.CustomItemType;
 import net.torosamy.torosamyFarmerDelight.pojo.furniture.Furniture;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
 import net.torosamy.torosamyFarmerDelight.utils.ProtectionUtil;
@@ -27,14 +26,11 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
-/**
- * 家具摆放与交互。家具本体是不可见的 ItemFrame，不占方块、不做结构校验。
- */
+// 家具摆放与交互。家具本体是不可见的 ItemFrame，不占方块、不做结构校验
 public class FurnitureListener implements Listener {
     private static final double DEFAULT_REMOVE_RANGE = 4.5;
 
@@ -48,7 +44,7 @@ public class FurnitureListener implements Listener {
         ItemStack itemInHand = event.getItem();
         if (itemInHand == null) return;
 
-        String furnitureKey = NbtUtil.getString(itemInHand, TorosamyFurnitureAPI.TOROSAMY_FURNITURE_NBT);
+        String furnitureKey = CustomItemType.FURNITURE.getTag(itemInHand);
         if (furnitureKey == null) return;
 
         Furniture furniture = TorosamyFurnitureAPI.getFurniture(furnitureKey);
@@ -84,7 +80,7 @@ public class FurnitureListener implements Listener {
 
         targetBlock.getWorld().spawn(spawnLoc, ItemFrame.class, frame -> {
             frame.setFacingDirection(face, true);
-            frame.setItem(furniture.getItem());
+            frame.setItem(furniture.getItemStack());
             frame.setVisible(false);
             frame.setFixed(true);
             frame.getPersistentDataContainer().set(TorosamyFurnitureAPI.TOROSAMY_FURNITURE_ENTITY,
@@ -117,9 +113,7 @@ public class FurnitureListener implements Listener {
         Furniture furniture = TorosamyFurnitureAPI.getFurniture(furnitureKey);
         if (furniture == null) return;
 
-        TorosamyCoreAPI.runCommands(event.getPlayer(),
-                furniture.getRightClickCommands(),
-                furniture.getDenyCommands());
+        furniture.interaction(event.getPlayer());
     }
 
     // 左键收回家具。不依赖 ignoreCancelled：其他插件可能先取消事件。
@@ -223,7 +217,7 @@ public class FurnitureListener implements Listener {
         frame.remove();
 
         if (furniture != null && player.getGameMode() != GameMode.CREATIVE) {
-            location.getWorld().dropItemNaturally(location, furniture.getItem());
+            location.getWorld().dropItemNaturally(location, furniture.getItemStack());
         }
 
         location.getWorld().playSound(location, Sound.ENTITY_ITEM_FRAME_REMOVE_ITEM, 1.0f, 1.0f);

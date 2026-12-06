@@ -1,42 +1,33 @@
 package net.torosamy.torosamyFarmerDelight.pojo.furniture;
 
+import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
+import net.torosamy.torosamyCore.menu.MenuItemOption;
+import net.torosamy.torosamyFarmerDelight.pojo.CustomItem;
+import net.torosamy.torosamyFarmerDelight.pojo.CustomItemType;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Furniture {
-    private final ItemStack item;
+public class Furniture extends CustomItem {
+    private final List<String> rightInteractionScript = new ArrayList<>();
 
-    private final String itemKey;
+    private final Map<String, List<String>> denyInteractionScript = new HashMap<>();
 
-    private final int hashCode;
+    public Furniture(ConfigurationSection config, String furnitureName) {
+        super(config, CustomItemType.FURNITURE, furnitureName);
 
-    private final List<String> rightClickCommands;
+        MenuItemOption itemOption = new MenuItemOption(config.getConfigurationSection("interaction"));
 
-    private final Map<String, List<String>> denyCommands;
-
-    public Furniture(ItemStack item, String itemKey, int hashCode, List<String> rightClickCommands, Map<String, List<String>> denyCommands) {
-        this.item = item;
-        this.itemKey = itemKey;
-        this.hashCode = hashCode;
-        this.rightClickCommands = rightClickCommands;
-        this.denyCommands = denyCommands;
+        this.rightInteractionScript.addAll(itemOption.getRightScript());
+        this.denyInteractionScript.putAll(itemOption.getDenyScript());
     }
 
-    public ItemStack getItem() {
-        return item.clone();
-    }
-
-    public String getItemKey() {
-        return itemKey;
-    }
-
-    public List<String> getRightClickCommands() {
-        return rightClickCommands;
-    }
-
-    public Map<String, List<String>> getDenyCommands() {
-        return denyCommands;
+    public void interaction(Player player) {
+        TorosamyCoreAPI.runScripts(player, rightInteractionScript, denyInteractionScript);
     }
 }

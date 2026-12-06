@@ -4,18 +4,16 @@ import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyFarmerDelight.TorosamyFarmerDelight;
 import net.torosamy.torosamyFarmerDelight.api.TorosamyCropAPI;
+import net.torosamy.torosamyFarmerDelight.pojo.CustomItem;
+import net.torosamy.torosamyFarmerDelight.pojo.CustomItemType;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-public class Stage {
-    private final ItemStack item;
-
+public class Stage extends CustomItem {
     private final int growTime;
-
-    private final int hashCode;
 
     private final int stageIndex;
 
@@ -30,14 +28,9 @@ public class Stage {
     private final int reGrowthStageIndex;
 
     public Stage(ConfigurationSection config, Integer index, String cropName) {
+        super(config, CustomItemType.STAGE, cropName);
+
         this.stageIndex = index;
-
-        ItemStack itemStack = TorosamyCoreAPI.generateItem(config);
-        NbtUtil.setString(itemStack, TorosamyCropAPI.TOROSAMY_CROP_STAGE_NBT, cropName);
-
-        this.hashCode =  TorosamyCoreAPI.saveString(config).hashCode();
-        NbtUtil.setInteger(itemStack, TorosamyCropAPI.TOROSAMY_CROP_HASH_CODE, this.hashCode);
-        this.item = itemStack;
 
         this.growTime = config.getInt("growTime", ConfigUtil.mainConfig.defaultGrowTime);
 
@@ -52,9 +45,7 @@ public class Stage {
         this.reGrowthStageIndex = config.getInt("reGrowthStageIndex", config.getInt("nextStageIndex", -1));
     }
 
-    public ItemStack getItemStack() {
-        return this.item;
-    }
+
 
     public int reGrowthStageIndex() {
         return reGrowthStageIndex;
@@ -84,7 +75,8 @@ public class Stage {
         return ThreadLocalRandom.current().nextInt(minFruitAmount, maxFruitAmount + 1);
     }
 
-    public boolean equal(ItemStack itemStack) {
-        return TorosamyCropAPI.getHashCode(itemStack) == this.hashCode;
+    @Override
+    public boolean updateItem(ItemStack itemStack) {
+        return this.type.getHashCode(itemStack) == this.hashCode;
     }
 }

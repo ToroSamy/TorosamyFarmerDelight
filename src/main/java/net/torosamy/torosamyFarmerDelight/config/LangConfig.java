@@ -10,7 +10,7 @@ public class LangConfig implements IConfigManage {
     public String noPermission;
     public List<String> help;
     public String customNotFound;
-    public String furnitureCatalogTitle;
+    public String defaultCatalogTitle;
 
     public String furnitureLimit;
 

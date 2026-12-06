@@ -57,7 +57,7 @@ public class ItemListener implements Listener {
     @EventHandler
     public void onClickCurrent(InventoryClickEvent event) {
         ItemStack item = event.getCurrentItem();
-        if (item.getType() == Material.AIR) {
+        if (item != null && item.getType() == Material.AIR) {
             return;
         }
         if (TorosamyCropAPI.getCropName(item) == null) {
@@ -69,7 +69,7 @@ public class ItemListener implements Listener {
         }
     }
 
-    // 阻止玩家把“光标上拿着的葡萄作物”放进黑名单容器
+    // 阻止玩家把自定义物品放进黑名单容器
     @EventHandler
     public void preventPutItem(InventoryClickEvent event) {
         ItemStack item = event.getCursor();
