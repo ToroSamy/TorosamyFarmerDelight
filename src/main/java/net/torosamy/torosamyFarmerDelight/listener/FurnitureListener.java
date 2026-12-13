@@ -72,6 +72,7 @@ public class FurnitureListener implements Listener {
         }
 
         if (!ProtectionUtil.canBuild(event.getPlayer(), targetBlock.getLocation())) {
+            event.getPlayer().sendMessage(MessageUtil.component(MessageUtil.permission(ConfigUtil.langConfig.residencePermissionMessage)));
             event.setCancelled(true);
             return;
         }
@@ -133,6 +134,7 @@ public class FurnitureListener implements Listener {
         if (!(event.getDamager() instanceof Player player)) return;
 
         if (!ProtectionUtil.canDestroy(player, frame.getLocation())) {
+            player.sendMessage(MessageUtil.component(MessageUtil.permission(ConfigUtil.langConfig.residencePermissionMessage)));
             return;
         }
 
@@ -158,6 +160,7 @@ public class FurnitureListener implements Listener {
         if (furnitureKey == null) return;
 
         if (!ProtectionUtil.canDestroy(player, frame.getLocation())) {
+            event.getPlayer().sendMessage(MessageUtil.component(MessageUtil.permission(ConfigUtil.langConfig.residencePermissionMessage)));
             return;
         }
 
@@ -179,6 +182,7 @@ public class FurnitureListener implements Listener {
         if (!(event.getRemover() instanceof Player player)) return;
 
         if (!ProtectionUtil.canDestroy(player, frame.getLocation())) {
+            player.sendMessage(MessageUtil.component(MessageUtil.permission(ConfigUtil.langConfig.residencePermissionMessage)));
             return;
         }
 

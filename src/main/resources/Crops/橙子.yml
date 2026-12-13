@@ -25,7 +25,6 @@ stages:
     maxSeedAmount: 2
     minFruitAmount: 1
     maxFruitAmount: 3
-
 seed:
   display: "&e橙子种子"
   material: WHEAT

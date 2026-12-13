@@ -87,7 +87,7 @@ public class CropListener implements Listener {
 
         if (!ProtectionUtil.canBuild(event.getPlayer(), cropBlock.getLocation())) {
             event.setCancelled(true);
-            event.getPlayer().sendMessage(MessageUtil.component(ConfigUtil.langConfig.noPermission));
+            event.getPlayer().sendMessage(MessageUtil.component(MessageUtil.permission(ConfigUtil.langConfig.residencePermissionMessage)));
             return;
         }
 
@@ -187,7 +187,7 @@ public class CropListener implements Listener {
 
         if (!ProtectionUtil.canBuild(event.getPlayer(), interaction.getLocation())) {
             event.setCancelled(true);
-            event.getPlayer().sendMessage(MessageUtil.component(ConfigUtil.langConfig.noPermission));
+            event.getPlayer().sendMessage(MessageUtil.component(MessageUtil.permission(ConfigUtil.langConfig.residencePermissionMessage)));
             return;
         }
 
@@ -258,7 +258,7 @@ public class CropListener implements Listener {
 
         if (!ProtectionUtil.canBuild(player, interaction.getLocation())) {
             event.setCancelled(true);
-            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.noPermission));
+            player.sendMessage(MessageUtil.component(MessageUtil.permission(ConfigUtil.langConfig.residencePermissionMessage)));
             return;
         }
 

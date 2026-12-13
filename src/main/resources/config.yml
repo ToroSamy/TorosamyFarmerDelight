@@ -27,7 +27,7 @@ furniture-max-per-chunk: 32
 # 是否允许左键拆除家具
 furniture-left-click-remove: true
 
-# 是否允许右键交互家具（执行 interaction.rightClick）
+# 是否允许右键交互家具
 furniture-right-click-interact: true
 
 # 左键拆除的射线检测距离（格），建议略大于原版交互距离 3
@@ -44,6 +44,30 @@ catalog-default-item:
   item-flag-list:
     - "HIDE_ATTRIBUTES"
     - "HIDE_ENCHANTS"
+
+previous-page:
+  display: "&b上一页"
+  material: ARROW
+  item-flag-list:
+    - "HIDE_ATTRIBUTES"
+
+next-page:
+  display: "&b下一页"
+  material: ARROW
+  item-flag-list:
+    - "HIDE_ATTRIBUTES"
+
+crop-catalog-lore:
+  - '&6&m                              '
+  - '&e▪ 生长阶段 &6%crop_stage_amount_<crop>% &e阶段'
+  - '&e▪ 生长时间 &6%crop_total_time_minutes_<crop>%&e 分钟'
+  - '&e▪ 种子 &f%crop_name_<crop>%种子'
+  - '&e▪ 产量 &6%crop_fruit_min_<crop>%-%crop_fruit_max_<crop>% &e个'
+  - '&e▪ %crop_harvest_type_<crop>%'
+  - '&6&m                              '
+
+harvest-type-repeatable: "反复"
+harvest-type-one-time: "一次性"
 
 black-container:
   - ANVIL

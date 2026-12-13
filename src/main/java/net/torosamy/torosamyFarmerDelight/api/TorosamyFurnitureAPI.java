@@ -4,8 +4,8 @@ import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.menu.MenuHolder;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyFarmerDelight.TorosamyFarmerDelight;
-import net.torosamy.torosamyFarmerDelight.pojo.Catalog;
 import net.torosamy.torosamyFarmerDelight.pojo.furniture.Furniture;
+import net.torosamy.torosamyFarmerDelight.pojo.furniture.FurnitureCatalog;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
@@ -23,7 +23,7 @@ public class TorosamyFurnitureAPI {
 
     public static void loadFurniture() {
         FURNITURE.clear();
-        MenuHolder.clearMenus(Catalog.class);
+        MenuHolder.clearMenus(FurnitureCatalog.class);
 
         TorosamyCoreAPI.getConfigs(TorosamyFarmerDelight.getInstance(), List.of("Furniture")).values().forEach(configFile-> {
             String catalogName = configFile.getString("catalog-name", null);
@@ -31,7 +31,7 @@ public class TorosamyFurnitureAPI {
                 return;
             }
 
-            Catalog catalog = new Catalog(configFile, catalogName);
+            FurnitureCatalog catalog = new FurnitureCatalog(configFile, catalogName);
 
             ConfigurationSection itemListSection = configFile.getConfigurationSection("items");
             if (itemListSection == null) {
@@ -64,9 +64,6 @@ public class TorosamyFurnitureAPI {
         ));
     }
 
-    public static Catalog getCatalog(String catalogName) {
-        return MenuHolder.getMenu(catalogName, Catalog.class);
-    }
 
     public static Furniture getFurniture(String furnitureName) {
         return FURNITURE.get(furnitureName);

@@ -2,14 +2,11 @@ package net.torosamy.torosamyFarmerDelight.api;
 
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.config.ConfigFile;
+import net.torosamy.torosamyCore.menu.MenuHolder;
 import net.torosamy.torosamyCore.utils.MessageUtil;
-import net.torosamy.torosamyCore.utils.NbtUtil;
 import net.torosamy.torosamyFarmerDelight.TorosamyFarmerDelight;
 import net.torosamy.torosamyFarmerDelight.pojo.CustomItemType;
-import net.torosamy.torosamyFarmerDelight.pojo.crop.Crop;
-import net.torosamy.torosamyFarmerDelight.pojo.crop.Fruit;
-import net.torosamy.torosamyFarmerDelight.pojo.crop.Seed;
-import net.torosamy.torosamyFarmerDelight.pojo.crop.Stage;
+import net.torosamy.torosamyFarmerDelight.pojo.crop.*;
 import net.torosamy.torosamyFarmerDelight.utils.ConfigUtil;
 import org.bukkit.*;
 import org.bukkit.block.BlockFace;
@@ -21,8 +18,8 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
+import org.jspecify.annotations.NonNull;
 
-import javax.print.attribute.standard.MediaSize;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -68,12 +65,10 @@ public class TorosamyCropAPI {
             double rate = config.getDouble(cropName, -1);
 
             if (rate <= 0 || rate > 1) {
-
                 continue;
             }
 
             if (getCrop(cropName) == null) {
-
                 continue;
             }
 
@@ -108,6 +103,8 @@ public class TorosamyCropAPI {
 
     public static void loadCrops() {
         CROPS.clear();
+        MenuHolder.clearMenus(CropCatalog.class);
+
 
         TorosamyCoreAPI.getConfigs(TorosamyFarmerDelight.getInstance(), List.of("Crops")).forEach((name, configFile)-> {
             ConfigurationSection seedSection = configFile.getConfigurationSection("seed");
@@ -119,13 +116,28 @@ public class TorosamyCropAPI {
                 return;
             }
 
-            CROPS.put(name, new Crop(stages, new Seed(seedSection, name), new Fruit(fruitSection, name), name));
+            Crop crop = new Crop(stages, new Seed(seedSection, name), new Fruit(fruitSection, name), name);
+            CROPS.put(name, crop);
+
+            getCropCatalog(CROPS.size() - 1).addCrop(crop);
         });
 
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component(
                 ConfigUtil.langConfig.loadCropsMessage.replace("%amount%", String.valueOf(CROPS.size()))
         ));
     }
+
+    private @NonNull static CropCatalog getCropCatalog(int index) {
+        int page = (index / 28) + 1;
+        CropCatalog catalog = MenuHolder.getMenu(CropCatalog.class.getName() + page, CropCatalog.class);
+
+        if (catalog == null) {
+            return new CropCatalog(page);
+        }
+
+        return catalog;
+    }
+
 
     private static List<Stage> loadCropStages(ConfigurationSection configFile, String cropName) {
         ConfigurationSection stagesSection = configFile.getConfigurationSection("stages");

@@ -37,6 +37,7 @@ stages:
     maxSeedAmount: 2
     minFruitAmount: 1
     maxFruitAmount: 3
+    reGrowthStageIndex: 3
 
 seed:
   display: "&e火龙果种子"

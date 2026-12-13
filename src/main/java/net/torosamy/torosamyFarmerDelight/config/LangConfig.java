@@ -7,7 +7,6 @@ import java.util.List;
 public class LangConfig implements IConfigManage {
     public String reloadMessage;
     public String removeItem;
-    public String noPermission;
     public List<String> help;
     public String customNotFound;
     public String defaultCatalogTitle;
@@ -17,5 +16,5 @@ public class LangConfig implements IConfigManage {
     public String loadCropsMessage;
     public String loadCropDropMessage;
     public String loadFurnitureMessage;
-    public String loadFurnitureCatalogMessage;
+    public String residencePermissionMessage;
 }

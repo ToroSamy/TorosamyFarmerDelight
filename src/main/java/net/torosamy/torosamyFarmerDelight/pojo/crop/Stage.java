@@ -75,6 +75,14 @@ public class Stage extends CustomItem {
         return ThreadLocalRandom.current().nextInt(minFruitAmount, maxFruitAmount + 1);
     }
 
+    public int getMinFruitAmount() {
+        return minFruitAmount;
+    }
+
+    public int getMaxFruitAmount() {
+        return maxFruitAmount;
+    }
+
     @Override
     public boolean updateItem(ItemStack itemStack) {
         return this.type.getHashCode(itemStack) == this.hashCode;

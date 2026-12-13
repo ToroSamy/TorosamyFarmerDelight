@@ -1,7 +1,5 @@
 reload-message: "&b[服务器娘]&a插件 &eTorosamyFarmerDelight &a重载成功喵~"
 
-no-permission: "&b[服务器娘]&c你没有权限在这里操作农作物"
-
 remove-item: "&b[服务器娘]&c玩家 &e%player_name%&c 物品 &e%item%&c 被强制销毁"
 
 custom-not-found: "&b[服务器娘]&c未查找到对应的名字"
@@ -16,15 +14,15 @@ load-crop-drop-message: "&b[服务器娘]&a插件 &eTorosamyFarmerDelight &a成�
 
 load-furniture-message: "&b[服务器娘]&a插件 &eTorosamyFarmerDelight &a成功加载 &e%amount% &a个家具喵~"
 
-load-furniture-catalog-message: "&b[服务器娘]&a插件 &eTorosamyFarmerDelight &a成功加载 &e%amount% &a个家具图鉴喵~"
-
+residence-permission-message: "领地权限"
 
 help:
   - '&6&lTorosamyFarmerDelight &7- 农夫乐事插件'
-  - '&8 » &b/tfd help &7- 查看指令帮助'
-  - '&8 » &b/tfd catalog <图鉴> <玩家> &7- 打开家具图鉴'
-  - '&8 » &b/tfd give seed <作物> <玩家> [数量] &7- 获取作物种子'
-  - '&8 » &b/tfd give fruit <作物> <玩家> [数量] &7- 获取作物果实'
-  - '&8 » &b/tfd give stage <作物> <玩家> <阶段> [数量] &7- 获取作物阶段模型'
-  - '&8 » &b/tfd give furniture <家具> <玩家> [数量] &7- 获取家具'
-  - '&8 » &b/tfd reload &7- 重载插件配置'
+  - '&8 » &b/farmer reload &7- 重载插件配置'
+  - '&8 » &b/farmer help &7- 查看指令帮助'
+  - '&8 » &b/crop catalog <图鉴> [玩家] &7- 打开作物图鉴'
+  - '&8 » &b/crop give seed <作物> <玩家> [数量] &7- 获取作物种子'
+  - '&8 » &b/crop give fruit <作物> <玩家> [数量] &7- 获取作物果实'
+  - '&8 » &b/crop give stage <作物> <玩家> <阶段> [数量] &7- 获取作物阶段模型'
+  - '&8 » &b/furniture catalog <图鉴> [玩家] &7- 打开家具图鉴'
+  - '&8 » &b/furniture give <家具> <玩家> [数量] &7- 获取家具'

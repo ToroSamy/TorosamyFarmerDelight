@@ -1,6 +1,7 @@
 package net.torosamy.torosamyFarmerDelight.config;
 
 import net.torosamy.torosamyCore.config.IConfigManage;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
@@ -36,4 +37,13 @@ public class MainConfig implements IConfigManage {
     public Integer growCheckInterval = 100;
 
     public List<String> blackContainer;
+
+    public ItemStack previousPage;
+
+    public ItemStack nextPage;
+
+    public List<String> cropCatalogLore;
+
+    public String harvestTypeRepeatable;
+    public String harvestTypeOneTime;
 }

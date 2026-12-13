@@ -13,7 +13,7 @@ stages:
     maxSeedAmount: 2
     minFruitAmount: 1
     maxFruitAmount: 3
-
+    reGrowthStageIndex: 0
 seed:
   display: "&e绿豆种子"
   material: WHEAT

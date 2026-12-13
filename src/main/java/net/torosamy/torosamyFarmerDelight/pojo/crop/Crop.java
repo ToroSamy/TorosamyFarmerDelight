@@ -54,6 +54,43 @@ public class Crop {
         return name;
     }
 
+    public int getTotalTime() {
+        int time = 0;
+        for (Stage stage : stagesChain) {
+            time += stage.getGrowTime();
+        }
+        return time;
+    }
+
+    public boolean repeatable() {
+        for (Stage stage : stagesChain) {
+            if (stage.reGrowthStageIndex() != -1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int getMinFruitAmount() {
+        int amount = Integer.MAX_VALUE;
+        for (Stage stage : stagesChain) {
+            if (stage.getMinFruitAmount() < amount) {
+                amount = stage.getMinFruitAmount();
+            }
+        }
+        return amount;
+    }
+
+    public int getMaxFruitAmount() {
+        int amount = 0;
+        for (Stage stage : stagesChain) {
+            if (stage.getMaxFruitAmount() > amount) {
+                amount = stage.getMaxFruitAmount();
+            }
+        }
+        return amount;
+    }
+
     public boolean updateItem(ItemStack itemStack) {
         String cropNameBySeedNBT = CustomItemType.SEED.getTag(itemStack);
 
